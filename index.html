@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>ХІХУХА — Official</title>
+<style>
+:root{--gold:#ffd21a;--bg:#070707;--panel:rgba(20,20,20,.78);--muted:#a5a5a5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#fff;font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+#particles{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 38%,rgba(255,195,0,.10),transparent 43%),linear-gradient(180deg,#080808 0%,#090909 55%,#030303 100%)}
+header{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,76px);border-bottom:1px solid #ffffff12;background:#080808aa;backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}
+.logo{font-weight:950;letter-spacing:2px;color:var(--gold);font-size:21px;text-decoration:none;text-shadow:0 0 18px #ffcc3366}
+nav{display:flex;gap:clamp(12px,3vw,34px);align-items:center}
+nav a{color:#bbb;text-decoration:none;font-size:12px;letter-spacing:1.4px;font-weight:800;transition:.25s}
+nav a:hover{color:var(--gold);text-shadow:0 0 14px #ffd21a}
+.icon-btn{border:1px solid #ffffff25;background:#ffffff08;color:white;border-radius:13px;width:42px;height:42px;cursor:pointer;font-size:19px;transition:.25s}
+.icon-btn:hover{border-color:var(--gold);color:var(--gold);transform:rotate(25deg)}
+.hero{min-height:calc(100vh - 78px);display:flex;align-items:center;justify-content:center;text-align:center;padding:70px 20px 90px;position:relative}
+.hero-inner{max-width:900px}
+.eyebrow{color:var(--gold);letter-spacing:6px;font-size:11px;font-weight:800;animation:fadeUp 1s both}
+h1{font-size:clamp(64px,14vw,150px);line-height:.95;margin:22px 0 18px;font-weight:1000;letter-spacing:-5px;color:#fff;text-shadow:0 0 12px #ffcf2455,0 0 55px #ffcf2438;animation:titleIn 1.1s cubic-bezier(.2,.8,.2,1) both}
+h1 span{color:var(--gold)}
+.subtitle{color:#aaa;letter-spacing:3px;font-size:clamp(11px,2vw,14px);margin-bottom:34px}
+.primary{display:inline-flex;align-items:center;gap:10px;padding:15px 25px;border-radius:999px;background:var(--gold);color:#111;text-decoration:none;font-size:12px;font-weight:950;letter-spacing:1.5px;box-shadow:0 0 35px #ffca2c35;transition:.25s}
+.primary:hover{transform:translateY(-4px);box-shadow:0 0 45px #ffca2c75}
+.scroll{position:absolute;bottom:25px;color:#777;font-size:10px;letter-spacing:3px}
+section.content{padding:95px clamp(20px,8vw,130px);max-width:1200px;margin:auto}
+.section-tag{color:var(--gold);font-size:11px;letter-spacing:4px;font-weight:900}
+h2{font-size:clamp(34px,6vw,58px);margin:12px 0 18px;letter-spacing:-2px}
+.lead{color:#aaa;line-height:1.8;max-width:650px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:35px}
+.card{padding:27px;border:1px solid #ffffff16;border-radius:19px;background:linear-gradient(145deg,#ffffff0c,#ffffff03);min-height:155px;transition:.3s;position:relative;overflow:hidden}
+.card:after{content:"";position:absolute;width:130px;height:130px;right:-65px;bottom:-75px;background:#ffca2415;filter:blur(25px);border-radius:50%}
+.card:hover{transform:translateY(-7px);border-color:#ffd21a88;box-shadow:0 15px 45px #0008}\n.social-card{display:block;color:inherit;text-decoration:none}
+.card b{display:block;color:var(--gold);font-size:12px;letter-spacing:2px;margin-bottom:18px}
+.card h3{margin:0 0 9px;font-size:21px}
+.card p{margin:0;color:#999;font-size:13px;line-height:1.6}
+footer{text-align:center;padding:30px 15px;border-top:1px solid #ffffff12;color:#666;font-size:10px;letter-spacing:2px}
+.settings{position:fixed;inset:0;background:#0009;backdrop-filter:blur(7px);z-index:10;display:none;align-items:center;justify-content:center;padding:20px}
+.settings.open{display:flex}
+.modal{width:min(420px,100%);background:#111;border:1px solid #ffffff22;border-radius:22px;padding:25px;box-shadow:0 25px 100px #000}
+.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.modal h3{margin:0;font-size:22px}
+.close{background:none;border:0;color:#aaa;font-size:25px;cursor:pointer}
+.setting-row{padding:17px 0;border-top:1px solid #ffffff12;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.setting-row strong{display:block;font-size:14px}
+.setting-row small{display:block;color:#888;margin-top:5px;font-size:11px}
+.langs{display:flex;gap:6px}
+.lang{background:#222;border:1px solid #ffffff1c;color:#bbb;border-radius:9px;padding:9px 11px;font-size:11px;font-weight:900;cursor:pointer}
+.lang.active{background:var(--gold);color:#111;border-color:var(--gold)}
+.switch{appearance:none;width:42px;height:24px;background:#444;border-radius:20px;position:relative;cursor:pointer;transition:.2s}
+.switch:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s}
+.switch:checked{background:var(--gold)}
+.switch:checked:before{left:21px;background:#111}
+@keyframes titleIn{from{opacity:0;transform:translateY(25px) scale(.96);filter:blur(12px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+@media(max-width:650px){header{height:68px}nav{gap:12px}nav a{font-size:9px;letter-spacing:.5px}h1{letter-spacing:-3px}.hero{min-height:calc(100vh - 68px)}}
+@media(max-width:420px){nav a:nth-child(2),nav a:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<header>
+  <a class="logo" href="#home">XIHUHA<span style="color:#fff">.</span></a>
+  <nav>
+    <a href="#home" data-i18n="navHome">ГОЛОВНА</a>
+    <a href="#about" data-i18n="navAbout">ПРО МЕНЕ</a>
+    <a href="#socials" data-i18n="navSocials">СОЦМЕРЕЖІ</a>
+    <a href="#projects" data-i18n="navProjects">ПРОЄКТИ</a>
+  </nav>
+  <button class="icon-btn" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="eyebrow" data-i18n="eyebrow">OFFICIAL WEBSITE</div>
+    <h1>ХІХУ<span>ХА</span></h1>
+    <div class="subtitle" data-i18n="subtitle">ТВОРЮ. ГРАЮ. РОЗВИВАЮСЬ.</div>
+    <a class="primary" href="#about"><span data-i18n="explore">ДОСЛІДИТИ</span> <span>↗</span></a>
+  </div>
+  <div class="scroll" data-i18n="scroll">ПРОКРУТИ ВНИЗ ↓</div>
+</section>
+
+<section class="content" id="about">
+  <div class="section-tag" data-i18n="aboutTag">01 / ABOUT</div>
+  <h2 data-i18n="aboutTitle">Хто такий ХІХУХА?</h2>
+  <p class="lead" data-i18n="aboutText">Привіт! Я ютубер ХІХУХА. У мене є багато соцмереж: YouTube, TikTok, Twitch та інші. Я люблю займатися футболом і створювати контент!</p>
+</section>
+
+<section class="content" id="socials">
+  <div class="section-tag" data-i18n="socialTag">02 / SOCIALS</div>
+  <h2 data-i18n="socialTitle">Знайди мене</h2>
+  <p class="lead" data-i18n="socialText">Мої соцмережі та майданчики. Посилання можна буде додати сюди.</p>
+  <div class="cards">
+    <a class="card social-card" href="https://www.youtube.com/channel/UCOxkkFKVl6tOI4uK-xchVJg" target="_blank" rel="noopener noreferrer"><b>01</b><h3>YouTube ↗</h3><p data-i18n="youtubeText">Відео, ігри та нові пригоди.</p></a>
+    <a class="card social-card" href="https://www.tiktok.com/@vhihuhav" target="_blank" rel="noopener noreferrer"><b>02</b><h3>TikTok ↗</h3><p data-i18n="tiktokText">Короткі ролики та моменти.</p></a>
+    <a class="card social-card" href="https://t.me/okakya67" target="_blank" rel="noopener noreferrer"><b>03</b><h3>Telegram ↗</h3><p data-i18n="telegramText">Новини та спілкування.</p></a>
+    <a class="card social-card" href="https://www.twitch.tv/hihuha18" target="_blank" rel="noopener noreferrer"><b>04</b><h3>Twitch ↗</h3><p data-i18n="twitchText">Стріми та ігрові моменти.</p></a>
+  </div>
+</section>
+
+<section class="content" id="projects">
+  <div class="section-tag" data-i18n="projectTag">03 / PROJECTS</div>
+  <h2 data-i18n="projectTitle">Мої проєкти</h2>
+  <div class="cards">
+    <article class="card"><b>PROJECT 01</b><h3 data-i18n="projectOne">Ігри</h3><p data-i18n="projectOneText">Мої ігрові пригоди та розробки.</p></article>
+    <article class="card"><b>PROJECT 02</b><h3 data-i18n="projectTwo">Сайти</h3><p data-i18n="projectTwoText">Цікаві вебпроєкти та експерименти.</p></article>
+    <article class="card"><b>PROJECT 03</b><h3 data-i18n="projectThree">Ідеї</h3><p data-i18n="projectThreeText">Те, що скоро може з'явитися.</p></article>
+  </div>
+</section>
+</main>
+<footer>© XIHUHA 2026 · <span data-i18n="rights">УСІ ПРАВА ЗАХИЩЕНО</span></footer>
+
+<div class="settings" id="settings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal">
+    <div class="modal-top"><h3 id="settingsTitle" data-i18n="settingsTitle">Налаштування</h3><button class="close" id="closeSettings" aria-label="Close">×</button></div>
+    <div class="setting-row">
+      <div><strong data-i18n="language">Мова сайту</strong><small data-i18n="languageHint">Вибери зручну мову</small></div>
+      <div class="langs">
+        <button class="lang active" data-lang="uk">УКР</button>
+        <button class="lang" data-lang="ru">РУС</button>
+        <button class="lang" data-lang="en">ENG</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <div><strong data-i18n="sounds">Звуки інтерфейсу</strong><small data-i18n="soundsHint">Приємний звук натискання</small></div>
+      <input class="switch" type="checkbox" id="soundToggle" checked aria-label="Toggle sounds">
+    </div>
+  </div>
+</div>
+<script>
+const translations={
+uk:{navHome:"ГОЛОВНА",navAbout:"ПРО МЕНЕ",navSocials:"СОЦМЕРЕЖІ",navProjects:"ПРОЄКТИ",eyebrow:"OFFICIAL WEBSITE",subtitle:"ТВОРЮ. ГРАЮ. РОЗВИВАЮСЬ.",explore:"ДОСЛІДИТИ",scroll:"ПРОКРУТИ ВНИЗ ↓",aboutTag:"01 / ABOUT",aboutTitle:"Хто такий ХІХУХА?",aboutText:"Привіт! Я ютубер ХІХУХА. У мене є багато соцмереж: YouTube, TikTok, Twitch та інші. Я люблю займатися футболом і створювати контент!",socialTag:"02 / SOCIALS",socialTitle:"Знайди мене",socialText:"Мої соцмережі та майданчики. Посилання можна буде додати сюди.",youtubeText:"Відео, ігри та нові пригоди.",twitchText:"Стріми та ігрові моменти.",tiktokText:"Короткі ролики та моменти.",telegramText:"Новини та спілкування.",projectTag:"03 / PROJECTS",projectTitle:"Мої проєкти",projectOne:"Ігри",projectOneText:"Мої ігрові пригоди та розробки.",projectTwo:"Сайти",projectTwoText:"Цікаві вебпроєкти та експерименти.",projectThree:"Ідеї",projectThreeText:"Те, що скоро може з'явитися.",rights:"УСІ ПРАВА ЗАХИЩЕНО",settingsTitle:"Налаштування",language:"Мова сайту",languageHint:"Вибери зручну мову",sounds:"Звуки інтерфейсу",soundsHint:"Приємний звук натискання"},
+ru:{navHome:"ГЛАВНАЯ",navAbout:"ОБО МНЕ",navSocials:"СОЦСЕТИ",navProjects:"ПРОЕКТЫ",eyebrow:"ОФИЦИАЛЬНЫЙ САЙТ",subtitle:"СОЗДАЮ. ИГРАЮ. РАЗВИВАЮСЬ.",explore:"ИССЛЕДОВАТЬ",scroll:"ЛИСТАЙ ВНИЗ ↓",aboutTag:"01 / ABOUT",aboutTitle:"Кто такой ХИХУХА?",aboutText:"Привет! Я ютубер ХИХУХА. У меня есть много соцсетей: YouTube, TikTok, Twitch и другие. Я люблю заниматься футболом и создавать контент!",socialTag:"02 / SOCIALS",socialTitle:"Найди меня",socialText:"Мои соцсети и площадки. Ссылки можно будет добавить сюда.",youtubeText:"Видео, игры и новые приключения.",twitchText:"Стримы и игровые моменты.",tiktokText:"Короткие ролики и моменты.",telegramText:"Новости и общение.",projectTag:"03 / PROJECTS",projectTitle:"Мои проекты",projectOne:"Игры",projectOneText:"Мои игровые приключения и разработки.",projectTwo:"Сайты",projectTwoText:"Интересные веб-проекты и эксперименты.",projectThree:"Идеи",projectThreeText:"То, что скоро может появиться.",rights:"ВСЕ ПРАВА ЗАЩИЩЕНЫ",settingsTitle:"Настройки",language:"Язык сайта",languageHint:"Выбери удобный язык",sounds:"Звуки интерфейса",soundsHint:"Приятный звук нажатия"},
+en:{navHome:"HOME",navAbout:"ABOUT",navSocials:"SOCIALS",navProjects:"PROJECTS",eyebrow:"OFFICIAL WEBSITE",subtitle:"CREATE. PLAY. EVOLVE.",explore:"EXPLORE",scroll:"SCROLL DOWN ↓",aboutTag:"01 / ABOUT",aboutTitle:"Who is XIHUHA?",aboutText:"Hi! I'm the YouTuber XIHUHA. I'm on many social platforms, including YouTube, TikTok, Twitch and more. I love playing football and creating content!",socialTag:"02 / SOCIALS",socialTitle:"Find me",socialText:"My social platforms. Links can be added here later.",youtubeText:"Videos, games and new adventures.",twitchText:"Streams and gaming moments.",tiktokText:"Short videos and moments.",telegramText:"News and community.",projectTag:"03 / PROJECTS",projectTitle:"My projects",projectOne:"Games",projectOneText:"My gaming adventures and creations.",projectTwo:"Websites",projectTwoText:"Interesting web projects and experiments.",projectThree:"Ideas",projectThreeText:"Things that may be coming soon.",rights:"ALL RIGHTS RESERVED",settingsTitle:"Settings",language:"Website language",languageHint:"Choose your preferred language",sounds:"Interface sounds",soundsHint:"Pleasant click sounds"}
+};
+let currentLang="uk",audioCtx=null;
+const settings=document.getElementById("settings"),soundToggle=document.getElementById("soundToggle");
+function playClick(){
+ if(!soundToggle.checked)return;
+ try{
+  audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  const now=audioCtx.currentTime,osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  osc.type="sine";osc.frequency.setValueAtTime(660,now);osc.frequency.exponentialRampToValueAtTime(990,now+.055);
+  gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.055,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+.12);
+  osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+.13);
+ }catch(e){}
+}
+function setLanguage(lang){
+ currentLang=lang;document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(translations[lang][key])el.textContent=translations[lang][key]});
+ document.querySelectorAll(".lang").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
+}
+document.getElementById("settingsBtn").addEventListener("click",()=>{playClick();settings.classList.add("open")});
+document.getElementById("closeSettings").addEventListener("click",()=>{playClick();settings.classList.remove("open")});
+settings.addEventListener("click",e=>{if(e.target===settings){playClick();settings.classList.remove("open")}});
+document.querySelectorAll(".lang").forEach(b=>b.addEventListener("click",()=>{setLanguage(b.dataset.lang);playClick()}));
+soundToggle.addEventListener("change",()=>{if(soundToggle.checked)playClick()});
+document.querySelectorAll("a,.icon-btn,.close").forEach(el=>el.addEventListener("click",()=>{if(el.id!=="settingsBtn"&&el.id!=="closeSettings")playClick()}));
+
+// Floating golden particles
+const canvas=document.getElementById("particles"),ctx=canvas.getContext("2d");
+let w,h,particles=[];
+function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);w=innerWidth;h=innerHeight;particles=Array.from({length:Math.min(115,Math.floor(w/9))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+0.5,vx:(Math.random()-.5)*.32,vy:-Math.random()*.55-.08,a:Math.random()*.65+.15,phase:Math.random()*6.28}))}
+function draw(){ctx.clearRect(0,0,w,h);for(const p of particles){p.x+=p.vx+Math.sin(p.phase+=.008)*.12;p.y+=p.vy;if(p.y<-5){p.y=h+5;p.x=Math.random()*w}if(p.x<-5)p.x=w+5;if(p.x>w+5)p.x=-5;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,205,35,${p.a})`;ctx.shadowBlur=12;ctx.shadowColor="#ffc928";ctx.fill()}requestAnimationFrame(draw)}
+addEventListener("resize",resize);resize();draw();
+</script>
+</body>
+</html>
